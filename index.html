@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пожарная безопасность в быту | 10 класс</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: linear-gradient(145deg, #f8fafc 0%, #eef2f6 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .module-container {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px;
+      box-shadow: 0 20px 40px -10px rgba(0,20,40,0.3), 0 8px 20px rgba(0,0,0,0.08);
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #b71c1c, #e53935);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+    .subhead {
+      color: #1e293b;
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+      border-left: 4px solid #ef5350;
+      padding-left: 18px;
+      background: #ffffffb3;
+      border-radius: 0 40px 40px 0;
+      line-height: 1.4;
+    }
+    .theory-section {
+      background: #ffffffdd;
+      backdrop-filter: blur(4px);
+      border-radius: 32px;
+      padding: 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.04);
+      border: 1px solid #fff;
+    }
+    .theory-section h2 {
+      font-size: 1.7rem;
+      color: #0b1e33;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .theory-section h2 span {
+      background: #ef5350;
+      color: white;
+      font-size: 1rem;
+      padding: 4px 14px;
+      border-radius: 30px;
+    }
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .card-theory {
+      background: #f8fcff;
+      border-radius: 24px;
+      padding: 18px;
+      border-left: 6px solid #e53935;
+      box-shadow: 0 4px 8px #00000008;
+    }
+    .card-theory h3 {
+      font-size: 1.3rem;
+      color: #c62828;
+      margin-bottom: 12px;
+    }
+    .card-theory ul, .card-theory p {
+      color: #1e2b3a;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-left: 18px;
+    }
+    .card-theory li {
+      margin-bottom: 6px;
+    }
+    .stat-badge {
+      background: #0b1e33;
+      color: white;
+      border-radius: 40px;
+      padding: 6px 16px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.03);
+    }
+    th {
+      background: #c62828;
+      color: white;
+      font-weight: 600;
+      padding: 10px;
+    }
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .task-section {
+      margin-top: 20px;
+    }
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .task-counter {
+      background: #1e293b;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+    .check-all-btn {
+      background: #2e7d32;
+      border: none;
+      color: white;
+      padding: 12px 32px;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 16px #2e7d3240;
+      transition: 0.2s;
+      border: 1px solid #81c784;
+    }
+    .check-all-btn:disabled {
+      background: #b0bec5;
+      box-shadow: none;
+      cursor: not-allowed;
+      border-color: #cfd8dc;
+    }
+    .task-card {
+      background: white;
+      border-radius: 32px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      border: 1px solid #fff;
+      transition: 0.15s;
+    }
+    .task-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: #b71c1c;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .task-type-badge {
+      background: #ffcdd2;
+      color: #b71c1c;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #f1f8fe;
+      padding: 12px 20px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.15s;
+      border: 1px solid transparent;
+    }
+    .option-item:hover {
+      background: #e3f2fd;
+      border-color: #90caf9;
+    }
+    .option-item input[type="radio"], .option-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: #d32f2f;
+      margin: 0;
+    }
+    .text-input {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 1rem;
+      border: 2px solid #cfd8dc;
+      border-radius: 60px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .text-input:focus {
+      border-color: #ef5350;
+      box-shadow: 0 0 0 3px #ffcdd2;
+    }
+    .ordering-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ordering-item {
+      display: flex;
+      align-items: center;
+      background: #f1f8fe;
+      border-radius: 60px;
+      padding: 8px 16px 8px 8px;
+      border: 1px solid #cfd8dc;
+    }
+    .order-number {
+      width: 36px;
+      height: 36px;
+      background: #b71c1c;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-right: 16px;
+      flex-shrink: 0;
+    }
+    .order-text {
+      flex: 1;
+      font-weight: 500;
+    }
+    .order-controls {
+      display: flex;
+      gap: 6px;
+    }
+    .move-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 40px;
+      border: none;
+      background: white;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #37474f;
+      cursor: pointer;
+      box-shadow: 0 2px 6px #0000001a;
+      transition: 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .move-btn:hover:not(:disabled) {
+      background: #ffebee;
+      color: #b71c1c;
+    }
+    .move-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+    .result-indicator {
+      margin-top: 18px;
+      padding: 14px 20px;
+      border-radius: 40px;
+      background: #f1f8e9;
+      font-weight: 500;
+    }
+    .correct-answer { background: #c8e6c9; border-left: 6px solid #2e7d32; }
+    .wrong-answer { background: #ffebee; border-left: 6px solid #c62828; }
+    .explanation-box {
+      background: #fff3e0;
+      border-radius: 24px;
+      padding: 16px 20px;
+      margin-top: 15px;
+      border-left: 6px solid #fb8c00;
+    }
+    .result-summary {
+      background: #0b1e33;
+      color: white;
+      border-radius: 40px;
+      padding: 20px 30px;
+      margin: 25px 0 0;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    .restart-btn {
+      background: #ef5350;
+      border: none;
+      color: white;
+      padding: 16px 36px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin: 20px auto 0;
+      display: inline-block;
+      cursor: pointer;
+      border: 1px solid #ffa4a2;
+    }
+    .footer-actions {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 30px 0 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="module-container" id="app">
+  <h1>🔥 Пожарная безопасность в быту</h1>
+  <div class="subhead">10 класс · Актуальные данные 2026 года · Проверь свои знания</div>
+
+  <!-- ТЕОРИЯ (на основе конспекта) -->
+  <div class="theory-section">
+    <h2><span>📌</span> Коротко о главном</h2>
+    <div class="theory-grid">
+      <div class="card-theory">
+        <div class="stat-badge">🔥 317 000 пожаров (2025)</div>
+        <h3>Статистика</h3>
+        <ul>
+          <li>90% смертей — в жилых домах</li>
+          <li>Опасные часы: 20:00 – 06:00</li>
+          <li>Главные причины: неосторожность с огнём, аварийная электроника</li>
+        </ul>
+      </div>
+      <div class="card-theory">
+        <h3>⚠️ Новые угрозы</h3>
+        <ul>
+          <li>Li-ion аккумуляторы (самокаты, смартфоны)</li>
+          <li>Перегрузка старой проводки</li>
+          <li>Смарт-гаджеты (эффект линзы)</li>
+        </ul>
+      </div>
+      <div class="card-theory">
+        <h3>🧯 Огнетушители</h3>
+        <table>
+          <tr><th>Тип</th><th>Применение</th></tr>
+          <tr><td>Порошковый (ОП)</td><td>Универсальный</td></tr>
+          <tr><td>Углекислотный (ОУ)</td><td>Электроника, -70°C</td></tr>
+          <tr><td>Аэрозольный</td><td>Кухня, быт</td></tr>
+        </table>
+      </div>
+      <div class="card-theory">
+        <h3>🚪 Алгоритм</h3>
+        <ul>
+          <li>101 / 112</li>
+          <li>Обесточить щиток</li>
+          <li>Не лить воду на масло/приборы</li>
+          <li>Ползком, мокрая ткань</li>
+          <li>Не лифт → балкон</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ТЕСТОВАЯ ЗОНА -->
+  <div class="task-section">
+    <div class="task-header">
+      <div class="task-counter" id="taskCounter">Загрузка...</div>
+      <button class="check-all-btn" id="checkAllBtn" disabled>✅ Проверить всё</button>
+    </div>
+    <div id="tasksContainer"></div>
+    <div id="summaryArea" style="display: none;" class="result-summary"></div>
+    <div class="footer-actions">
+      <button class="restart-btn" id="restartBtn">🔄 Пройти заново</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // --------------------------------------------------------------
+  // БАНК ВОПРОСОВ (20 шт) на основе конспекта
+  // --------------------------------------------------------------
+  const tasksBank = [
+    // 1. single
+    { id: 1, type: "single", points: 10,
+      question: "В какое время суток происходит почти половина смертей на пожарах?",
+      options: ["06:00 – 12:00", "12:00 – 18:00", "20:00 – 06:00", "18:00 – 24:00"],
+      correct: 2,
+      explanation: "По статистике МЧС, опасный период — ночной (с 20:00 до 6:00), когда люди спят."
+    },
+    // 2. single
+    { id: 2, type: "single", points: 10,
+      question: "Какой тип огнетушителя лучше всего подходит для тушения электроники под напряжением?",
+      options: ["Порошковый (ОП)", "Углекислотный (ОУ)", "Аэрозольный", "Водный"],
+      correct: 1,
+      explanation: "Углекислотный не портит электронику и безопасен при напряжении."
+    },
+    // 3. single
+    { id: 3, type: "single", points: 10,
+      question: "Что категорически нельзя тушить водой?",
+      options: ["Древесину", "Горящее масло на сковороде", "Бумагу", "Ткани"],
+      correct: 1,
+      explanation: "Вода вызывает взрыв масла и разброс огня."
+    },
+    // 4. single
+    { id: 4, type: "single", points: 10,
+      question: "Какой номер телефона для вызова пожарной охраны в России?",
+      options: ["102", "103", "101", "104"],
+      correct: 2,
+      explanation: "101 — прямой номер пожарной охраны, также работает 112."
+    },
+    // 5. single
+    { id: 5, type: "single", points: 10,
+      question: "Что из перечисленного является новой причиной пожаров в 2026 году?",
+      options: ["Забытый утюг", "Литий-ионные аккумуляторы", "Неисправная проводка", "Оставленная свеча"],
+      correct: 1,
+      explanation: "Li-ion аккумуляторы (смартфоны, самокаты) стали частой причиной самовозгорания."
+    },
+    // 6. single
+    { id: 6, type: "single", points: 10,
+      question: "Куда нужно уходить, если выход из квартиры заблокирован огнём?",
+      options: ["В лифт", "В ванную", "На балкон, плотно закрыв дверь", "В шкаф"],
+      correct: 2,
+      explanation: "Балкон — безопасная зона, где вас увидят пожарные."
+    },
+    // 7. multiple
+    { id: 7, type: "multiple", points: 15,
+      question: "Какие действия необходимо выполнить при пожаре в квартире?",
+      options: ["Вызвать пожарных 101", "Обесточить квартиру через щиток", "Открыть все окна для проветривания", "Передвигаться ползком в дыму"],
+      correct: [0,1,3],
+      explanation: "Окна открывать нельзя — приток воздуха усилит огонь."
+    },
+    // 8. multiple
+    { id: 8, type: "multiple", points: 15,
+      question: "Какие причины пожаров в быту являются наиболее распространёнными?",
+      options: ["Неосторожное обращение с огнём", "Аварийный режим электрооборудования", "Умышленный поджог", "Перегрузка сетей"],
+      correct: [0,1,3],
+      explanation: "Умышленные поджоги редки; основная масса — неосторожность и перегрузка."
+    },
+    // 9. multiple
+    { id: 9, type: "multiple", points: 15,
+      question: "Какие подручные средства можно использовать для тушения небольшого возгорания?",
+      options: ["Сода", "Стиральный порошок", "Вода (всегда)", "Плотное одеяло"],
+      correct: [0,1,3],
+      explanation: "Сода и порошок перекрывают кислород, одеяло — тоже. Вода не всегда применима."
+    },
+    // 10. multiple
+    { id: 10, type: "multiple", points: 15,
+      question: "Какие утверждения о пожаре в общественном месте верны?",
+      options: ["На плане эвакуации зеленые стрелки", "При отсутствии света ориентируйтесь на табло 'ВЫХОД'", "Можно воспользоваться лифтом, если он рядом", "Нужно самостоятельно вызвать пожарных, даже если кажется, что кто-то уже вызвал"],
+      correct: [0,1,3],
+      explanation: "Лифт при пожаре использовать нельзя."
+    },
+    // 11. multiple
+    { id: 11, type: "multiple", points: 15,
+      question: "Какие характеристики соответствуют углекислотному огнетушителю (ОУ)?",
+      options: ["Охлаждает очаг до -70°C", "Подходит для электроприборов под напряжением", "Оставляет трудносмываемый слой порошка", "Не портит электронику"],
+      correct: [0,1,3],
+      explanation: "ОУ не оставляет следов, вытесняет кислород и сильно охлаждает."
+    },
+    // 12. input
+    { id: 12, type: "input", points: 10,
+      question: "Какой процент всех смертей на пожарах происходит в жилых домах? (введите число или число с %)",
+      correct: ["90", "90%", "90 %"],
+      explanation: "Ровно 90% трагедий случается в жилье."
+    },
+    // 13. input
+    { id: 13, type: "input", points: 10,
+      question: "Введите номер телефона для вызова пожарной охраны.",
+      correct: ["101", "112", "101 или 112", "101/112"],
+      explanation: "В России это 101 или единый номер 112."
+    },
+    // 14. input
+    { id: 14, type: "input", points: 10,
+      question: "Как называется устройство, которое МЧС рекомендует устанавливать в каждой комнате для раннего обнаружения пожара?",
+      correct: ["автономный дымовой пожарный извещатель", "дымовой извещатель", "пожарный извещатель", "автономный извещатель"],
+      explanation: "Он издаёт громкий сигнал и работает от батарейки."
+    },
+    // 15. input
+    { id: 15, type: "input", points: 10,
+      question: "Какова температура охлаждения очага при использовании углекислотного огнетушителя? (в °C)",
+      correct: ["-70", "-70°C", "-70 C", "-70c", "минус 70"],
+      explanation: "ОУ создаёт температуру до -70°C."
+    },
+    // 16. ordering
+    { id: 16, type: "ordering", points: 20,
+      question: "Упорядочьте действия при обнаружении пожара в квартире по порядку.",
+      items: ["Вызвать пожарных (101/112)", "Обесточить квартиру (щиток)", "Попытаться потушить (если очаг мал)", "Эвакуироваться ползком", "Не пользоваться лифтом, выйти на балкон при блокировке"],
+      correctOrder: [0,1,2,3,4],
+      explanation: "Сначала вызов, потом обесточить, затем тушение, если не вышло — эвакуация ползком, и помнить про лифт/балкон."
+    },
+    // 17. ordering
+    { id: 17, type: "ordering", points: 20,
+      question: "Упорядочьте действия при эвакуации из задымлённого помещения.",
+      items: ["Защитить дыхание мокрой тканью", "Передвигаться ползком", "Следовать к выходу", "Не пользоваться лифтом", "Если выход отрезан — выйти на балкон"],
+      correctOrder: [0,1,2,3,4],
+      explanation: "Сначала защита, затем ползком к выходу, избегая лифта, в крайнем случае балкон."
+    },
+    // 18. ordering
+    { id: 18, type: "ordering", points: 20,
+      question: "Упорядочьте шаги по тушению горящего электроприбора (небольшое возгорание).",
+      items: ["Обесточить прибор (выдернуть вилку/щиток)", "Накрыть плотным одеялом", "Использовать углекислотный огнетушитель", "Ни в коем случае не лить воду"],
+      correctOrder: [0,1,2,3],
+      explanation: "Первое — отключить ток, затем перекрыть кислород, потом тушить, и никогда не лить воду."
+    },
+    // 19. true_false
+    { id: 19, type: "true_false", points: 5,
+      question: "Верно ли, что при возгорании масла на сковороде его можно залить водой?",
+      options: ["Верно", "Неверно"],
+      correct: 1,
+      explanation: "Вода вызовет взрыв и разбрызгивание горящего масла."
+    },
+    // 20. true_false
+    { id: 20, type: "true_false", points: 5,
+      question: "Верно ли, что в общественном месте при пожаре нужно идти к лифту, чтобы быстрее эвакуироваться?",
+      options: ["Верно", "Неверно"],
+      correct: 1,
+      explanation: "Лифт может застрять или стать ловушкой, пользуйтесь лестницами."
+    }
+  ];
+
+  // --------------------------------------------------------------
+  // Глобальное состояние
+  let state = {
+    allTasks: [],          // выбранные случайно 8-10 задач
+    currentAnswers: {},    // id задачи -> ответ (raw)
+    showResults: false,
+    results: {}            // id -> { isCorrect, points, explanation? }
+  };
+
+  // DOM элементы
+  const tasksContainer = document.getElementById('tasksContainer');
+  const checkAllBtn = document.getElementById('checkAllBtn');
+  const taskCounter = document.getElementById('taskCounter');
+  const summaryArea = document.getElementById('summaryArea');
+  const restartBtn = document.getElementById('restartBtn');
+
+  // --------------------------------------------------------------
+  // Случайный выбор 8-10 задач с покрытием всех типов
+  function selectRandomTasks(bank, min = 8, max = 10) {
+    const count = Math.floor(Math.random() * (max - min + 1)) + min;
+    const types = ['single', 'multiple', 'input', 'ordering', 'true_false'];
+    const byType = {};
+    types.forEach(t => byType[t] = bank.filter(task => task.type === t));
+
+    const selected = [];
+    // по одному каждого типа
+    types.forEach(t => {
+      if (byType[t].length) {
+        const idx = Math.floor(Math.random() * byType[t].length);
+        selected.push(byType[t][idx]);
+        byType[t].splice(idx, 1);
+      }
+    });
+
+    // оставшиеся доступные
+    const remaining = bank.filter(task => !selected.some(s => s.id === task.id));
+    // перемешать
+    for (let i = remaining.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
+    }
+    const needed = count - selected.length;
+    if (needed > 0) selected.push(...remaining.slice(0, needed));
+
+    // финальное перемешивание
+    for (let i = selected.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [selected[i], selected[j]] = [selected[j], selected[i]];
+    }
+    return selected;
+  }
+
+  // --------------------------------------------------------------
+  // Утилиты
+  function escapeHtml(unsafe) {
+    return unsafe.replace(/[&<>"']/g, function(m) {
+      if(m === '&') return '&amp;'; if(m === '<') return '&lt;'; if(m === '>') return '&gt;';
+      if(m === '"') return '&quot;'; return '&#039;';
+    });
+  }
+
+  // перемешивание для ordering (индексы)
+  function shuffleOrderingTask(task) {
+    if (!task.items || task.items.length <= 1) return [0];
+    const indices = Array.from({length: task.items.length}, (_, i) => i);
+    let shuffled = [...indices];
+    let attempts = 0;
+    const maxAttempts = 100;
+    do {
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      attempts++;
+    } while (task.correctOrder && JSON.stringify(shuffled) === JSON.stringify(task.correctOrder) && attempts < maxAttempts);
+    return shuffled;
+  }
+
+  // сохранение ответа
+  function saveAnswer(taskId, answer) {
+    state.currentAnswers[taskId] = answer;
+    updateCheckButtonState();
+  }
+
+  // обновление активности кнопки проверки
+  function updateCheckButtonState() {
+    const allAnswered = state.allTasks.every(t => state.currentAnswers[t.id] !== undefined);
+    checkAllBtn.disabled = !allAnswered || state.showResults;
+  }
+
+  // --------------------------------------------------------------
+  // Отрисовка всех задач
+  function renderTasks() {
+    if (!state.allTasks.length) return;
+    let html = '';
+    state.allTasks.forEach(task => {
+      const answer = state.currentAnswers[task.id];
+      const result = state.showResults ? state.results[task.id] : null;
+      const resultClass = result ? (result.isCorrect ? 'correct-answer' : 'wrong-answer') : '';
+
+      html += `<div class="task-card ${resultClass}" data-task-id="${task.id}" id="task-${task.id}">`;
+      html += `<div class="task-title"><span class="task-type-badge">${typeName(task.type)}</span> ${escapeHtml(task.question)}</div>`;
+
+      // отрисовка в зависимости от типа
+      if (task.type === 'single') {
+        html += renderSingle(task, answer, result);
+      } else if (task.type === 'multiple') {
+        html += renderMultiple(task, answer, result);
+      } else if (task.type === 'input') {
+        html += renderInput(task, answer, result);
+      } else if (task.type === 'true_false') {
+        html += renderTrueFalse(task, answer, result);
+      } else if (task.type === 'ordering') {
+        html += renderOrdering(task, answer, result);
+      }
+
+      if (result && result.explanation) {
+        html += `<div class="explanation-box">💡 ${escapeHtml(result.explanation)}</div>`;
+      }
+      html += `</div>`;
+    });
+    tasksContainer.innerHTML = html;
+    taskCounter.innerText = `📋 Вопросов: ${state.allTasks.length}`;
+
+    // после отрисовки повесить обработчики (особенно для ordering)
+    state.allTasks.forEach(task => {
+      if (task.type === 'ordering' && !state.showResults) {
+        const container = document.querySelector(`#task-${task.id} .ordering-container`);
+        if (container) initOrderingHandlers(container, task);
+      }
+    });
+  }
+
+  function typeName(t) {
+    const names = { single:'Один вариант', multiple:'Несколько', input:'Ввод', ordering:'Порядок', true_false:'Верно/Неверно' };
+    return names[t] || t;
+  }
+
+  // ---- рендеры ----
+  function renderSingle(task, answer, result) {
+    const disabled = state.showResults ? 'disabled' : '';
+    let html = '<div class="options-group">';
+    task.options.forEach((opt, idx) => {
+      const checked = (answer === idx) ? 'checked' : '';
+      html += `<label class="option-item"><input type="radio" name="q${task.id}" value="${idx}" ${checked} ${disabled} data-task-id="${task.id}" data-opt-index="${idx}"> ${escapeHtml(opt)}</label>`;
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function renderMultiple(task, answer, result) {
+    const disabled = state.showResults ? 'disabled' : '';
+    let html = '<div class="options-group">';
+    task.options.forEach((opt, idx) => {
+      const checked = (answer && Array.isArray(answer) && answer.includes(idx)) ? 'checked' : '';
+      html += `<label class="option-item"><input type="checkbox" name="q${task.id}" value="${idx}" ${checked} ${disabled} data-task-id="${task.id}" data-opt-index="${idx}"> ${escapeHtml(opt)}</label>`;
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function renderInput(task, answer, result) {
+    const disabled = state.showResults ? 'disabled' : '';
+    const value = answer || '';
+    return `<input class="text-input" type="text" placeholder="Введите ответ" value="${escapeHtml(value)}" ${disabled} data-task-id="${task.id}">`;
+  }
+
+  function renderTrueFalse(task, answer, result) {
+    const disabled = state.showResults ? 'disabled' : '';
+    let html = '<div class="options-group">';
+    task.options.forEach((opt, idx) => {
+      const checked = (answer === idx) ? 'checked' : '';
+      html += `<label class="option-item"><input type="radio" name="q${task.id}" value="${idx}" ${checked} ${disabled} data-task-id="${task.id}" data-opt-index="${idx}"> ${opt}</label>`;
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function renderOrdering(task, answer, result) {
+    if (state.showResults) {
+      // показать правильный порядок (если нужно) либо текущий ответ
+      const order = answer && Array.isArray(answer) ? answer : (task.correctOrder || []);
+      return renderOrderingStatic(task, order);
+    } else {
+      // интерактивный режим: показываем перемешанный порядок
+      const shuffled = answer && Array.isArray(answer) ? answer : shuffleOrderingTask(task);
+      // сохраним в currentAnswers если еще нет
+      if (!state.currentAnswers[task.id]) {
+        state.currentAnswers[task.id] = shuffled;
+      }
+      return renderOrderingInteractive(task, state.currentAnswers[task.id]);
+    }
+  }
+
+  function renderOrderingStatic(task, order) {
+    let html = '<div class="ordering-container">';
+    order.forEach((itemIdx, pos) => {
+      html += `<div class="ordering-item"><div class="order-number">${pos+1}</div><div class="order-text">${escapeHtml(task.items[itemIdx])}</div></div>`;
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function renderOrderingInteractive(task, orderArray) {
+    let html = '<div class="ordering-container" data-task-id="'+task.id+'">';
+    orderArray.forEach((itemIdx, pos) => {
+      html += `<div class="ordering-item" data-original-index="${itemIdx}">
+        <div class="order-number">${pos+1}</div>
+        <div class="order-text">${escapeHtml(task.items[itemIdx])}</div>
+        <div class="order-controls">
+          <button type="button" class="move-btn up" ${pos === 0 ? 'disabled' : ''} title="Поднять">↑</button>
+          <button type="button" class="move-btn down" ${pos === orderArray.length-1 ? 'disabled' : ''} title="Опустить">↓</button>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+    return html;
+  }
+
+  // обработчики ordering (исправленная версия)
+  function initOrderingHandlers(container, task) {
+    if (!container) return;
+    setupOrderingEventListeners(container, task.id);
+  }
+
+  function setupOrderingEventListeners(container, taskId) {
+    container.addEventListener('click', function(e) {
+      const moveBtn = e.target.closest('.move-btn');
+      if (!moveBtn || moveBtn.disabled) return;
+      const item = moveBtn.closest('.ordering-item');
+      const items = Array.from(container.children);
+      const currentIndex = items.indexOf(item);
+      const direction = moveBtn.classList.contains('up') ? -1 : 1;
+      const newIndex = currentIndex + direction;
+      if (newIndex >= 0 && newIndex < items.length) {
+        moveOrderingItem(container, currentIndex, newIndex, taskId);
+      }
+    });
+  }
+
+  function moveOrderingItem(container, fromIndex, toIndex, taskId) {
+    const items = Array.from(container.children);
+    const currentOrder = items.map(item => parseInt(item.dataset.originalIndex));
+    // меняем местами
+    const temp = currentOrder[fromIndex];
+    currentOrder.splice(fromIndex, 1);
+    currentOrder.splice(toIndex, 0, temp);
+    // перестроить DOM
+    rebuildOrderingDOM(container, currentOrder, taskId);
+    saveAnswer(taskId, currentOrder);
+    updateOrderingUI(container);
+  }
+
+  function rebuildOrderingDOM(container, newOrder, taskId) {
+    const taskCard = container.closest('.task-card');
+    if (!taskCard) return;
+    const task = state.allTasks.find(t => t.id === taskId);
+    if (!task) return;
+
+    const parent = container.parentNode;
+    const newContainer = document.createElement('div');
+    newContainer.className = 'ordering-container';
+    newContainer.dataset.taskId = taskId;
+
+    newOrder.forEach((itemIdx, pos) => {
+      const itemDiv = document.createElement('div');
+      itemDiv.className = 'ordering-item';
+      itemDiv.dataset.originalIndex = itemIdx;
+      itemDiv.innerHTML = `
+        <div class="order-number">${pos + 1}</div>
+        <div class="order-text">${escapeHtml(task.items[itemIdx])}</div>
+        <div class="order-controls">
+          <button type="button" class="move-btn up" ${pos === 0 ? 'disabled' : ''} title="Поднять">↑</button>
+          <button type="button" class="move-btn down" ${pos === newOrder.length - 1 ? 'disabled' : ''} title="Опустить">↓</button>
+        </div>
+      `;
+      newContainer.appendChild(itemDiv);
+    });
+    parent.replaceChild(newContainer, container);
+    setupOrderingEventListeners(newContainer, taskId);
+  }
+
+  function updateOrderingUI(container) {
+    const items = container.querySelectorAll('.ordering-item');
+    items.forEach((item, index) => {
+      item.querySelector('.order-number').textContent = index + 1;
+      const up = item.querySelector('.up');
+      const down = item.querySelector('.down');
+      if (up) up.disabled = index === 0;
+      if (down) down.disabled = index === items.length - 1;
+    });
+  }
+
+  // --------------------------------------------------------------
+  // Сбор ответов из DOM
+  function collectAnswersFromDOM() {
+    state.allTasks.forEach(task => {
+      const taskEl = document.getElementById(`task-${task.id}`);
+      if (!taskEl) return;
+      if (task.type === 'single' || task.type === 'true_false') {
+        const checked = taskEl.querySelector(`input[type="radio"]:checked`);
+        if (checked) {
+          const val = checked.value;
+          state.currentAnswers[task.id] = parseInt(val, 10);
+        }
+      } else if (task.type === 'multiple') {
+        const checkboxes = taskEl.querySelectorAll(`input[type="checkbox"]:checked`);
+        const vals = Array.from(checkboxes).map(cb => parseInt(cb.value, 10));
+        state.currentAnswers[task.id] = vals;
+      } else if (task.type === 'input') {
+        const inp = taskEl.querySelector('input.text-input');
+        if (inp) state.currentAnswers[task.id] = inp.value.trim();
+      } else if (task.type === 'ordering') {
+        const container = taskEl.querySelector('.ordering-container');
+        if (container) {
+          const items = Array.from(container.children);
+          const order = items.map(item => parseInt(item.dataset.originalIndex, 10));
+          state.currentAnswers[task.id] = order;
+        }
+      }
+    });
+    updateCheckButtonState();
+  }
+
+  // --------------------------------------------------------------
+  // Проверка ответов
+  function checkAll() {
+    collectAnswersFromDOM(); // финальный сбор
+    const results = {};
+    let totalScore = 0, maxScore = 0;
+    state.allTasks.forEach(task => {
+      const answer = state.currentAnswers[task.id];
+      let isCorrect = false;
+      let explanation = task.explanation || '';
+
+      if (task.type === 'single' || task.type === 'true_false') {
+        isCorrect = (answer === task.correct);
+      } else if (task.type === 'multiple') {
+        if (Array.isArray(answer) && Array.isArray(task.correct)) {
+          const a = answer.slice().sort().join(',');
+          const b = task.correct.slice().sort().join(',');
+          isCorrect = (a === b);
+        } else isCorrect = false;
+      } else if (task.type === 'input') {
+        const ans = (answer || '').toLowerCase().trim();
+        isCorrect = task.correct.some(c => c.toLowerCase().trim() === ans);
+      } else if (task.type === 'ordering') {
+        if (Array.isArray(answer) && Array.isArray(task.correctOrder)) {
+          isCorrect = answer.join(',') === task.correctOrder.join(',');
+        }
+      }
+
+      if (isCorrect) totalScore += task.points;
+      maxScore += task.points;
+      results[task.id] = { isCorrect, points: task.points, explanation };
+    });
+
+    state.results = results;
+    state.showResults = true;
+    renderTasks();  // покажем результаты с пояснениями
+    summaryArea.style.display = 'block';
+    summaryArea.innerText = `✅ Результат: ${totalScore} / ${maxScore} баллов`;
+    checkAllBtn.disabled = true; // после проверки кнопка неактивна
+  }
+
+  // --------------------------------------------------------------
+  // Сброс и перезапуск
+  function restart() {
+    state.allTasks = selectRandomTasks(tasksBank, 8, 10);
+    state.currentAnswers = {};
+    state.showResults = false;
+    state.results = {};
+    summaryArea.style.display = 'none';
+    renderTasks();
+    // добавить слушатели на изменение ответов
+    attachInputListeners();
+  }
+
+  function attachInputListeners() {
+    // делегирование через container
+    tasksContainer.addEventListener('change', (e) => {
+      if (state.showResults) return;
+      const target = e.target;
+      const taskId = target.dataset.taskId;
+      if (!taskId) return;
+      const task = state.allTasks.find(t => t.id == taskId);
+      if (!task) return;
+
+      if (target.type === 'radio' || target.type === 'checkbox') {
+        // для radio и checkbox сохраним позже массово, но лучше сразу
+        collectAnswersFromDOM();
+      } else if (target.classList.contains('text-input')) {
+        const val = target.value.trim();
+        saveAnswer(parseInt(taskId,10), val);
+      }
+    });
+    // дополнительно для ordering обработчики уже повешены
+  }
+
+  // инициализация
+  function init() {
+    restart();
+    checkAllBtn.addEventListener('click', checkAll);
+    restartBtn.addEventListener('click', restart);
+  }
+
+  // запуск
+  init();
+})();
+</script>
+</body>
+</html>
